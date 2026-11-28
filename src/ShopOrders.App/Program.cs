@@ -1,31 +1,20 @@
-using ShopOrders.Core.Documents;
-using ShopOrders.Core.Reporting;
+using System.Globalization;
+using ShopOrders.Core.Abstractions;
+using ShopOrders.Core.Domain;
+using ShopOrders.Core.Pricing;
+using ShopOrders.Core.Services;
+using ShopOrders.Core.Storage;
 
-namespace ShopOrders.App;
+// Налаштування української культури для розділювача коми
+CultureInfo.CurrentCulture = new CultureInfo("uk-UA");
 
-internal static class Program
-{
-    private static void Main()
-    {
-        TotalRequest request = BuildRequestFromInput();
-        TotalResult result = DocumentTotalCalculator.Calculate(request);
-        string report = DocumentReport.TextOf(request, result);
-        new DocumentReportPrinter(Console.Out).Print(report);
-    }
+// Єдине місце, де програма створює конкретні реалізації (композиційний корінь)
+var repository = new InMemoryOrderRepository();
+IPricingPolicy pricing = new DiscountPricingPolicy(0.05m);
+var service = new OrderService(repository, pricing);
 
-    private static TotalRequest BuildRequestFromInput()
-    {
-        return new TotalRequest(
-            DocumentId: 1,
-            Client: new ClientInfo("Іваненко", "i@ex.com", true),
-            Lines: new List<OrderLine>
-            {
-                new() { Sku = "A1", Quantity = 12, UnitPrice = 100m },
-                new() { Sku = "B2", Quantity = 1, UnitPrice = 250m }
-            },
-            CreatedAt: new DateOnly(2026, 3, 10),
-            CouponCode: null,
-            Status: DocumentStatus.New,
-            DeliveryPrice: 60m);
-    }
-}
+var order = new Order(1, 100, DateOnly.FromDateTime(DateTime.Today));
+order.AddLine(new OrderLine("SKU-1", 2, 250m));
+service.Place(order);
+
+Console.WriteLine($"Сума: {service.TotalOf(order):0.00}");
