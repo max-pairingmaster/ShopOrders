@@ -47,6 +47,7 @@ public class Order
     private readonly List<string[]> _lines = new();
 
     /// <summary>
+    /// Initializes a new instance of the <see cref="Order"/> class.
     /// Ініціалізує новий екземпляр класу <see cref="Order"/>.
     /// </summary>
     /// <param name="id">Ідентифікатор замовлення.</param>
@@ -59,22 +60,22 @@ public class Order
     }
 
     /// <summary>
-    /// Отримує унікальний ідентифікатор замовлення.
+    /// Gets отримує унікальний ідентифікатор замовлення.
     /// </summary>
     public string Id { get; private set; }
 
     /// <summary>
-    /// Отримує ім'я або прізвище покупця.
+    /// Gets отримує ім'я або прізвище покупця.
     /// </summary>
     public string CustomerName { get; private set; }
 
     /// <summary>
-    /// Отримує поточний статус замовлення у життєвому циклі.
+    /// Gets отримує поточний статус замовлення у життєвому циклі.
     /// </summary>
     public int Status { get; private set; }
 
     /// <summary>
-    /// Отримує дату та час створення замовлення.
+    /// Gets отримує дату та час створення замовлення.
     /// </summary>
     public DateTime CreatedAt { get; private set; }
 
@@ -106,7 +107,7 @@ public class Order
         {
             int quantity = int.Parse(_lines[i][1]);
             decimal unitPrice = decimal.Parse(_lines[i][2]);
-            total = total + quantity * unitPrice;
+            total = total + (quantity * unitPrice);
             lineCount = lineCount + 1;
         }
 
