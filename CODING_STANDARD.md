@@ -78,3 +78,4 @@ weight = Math.Ceiling(rawWeight);
 | Загальна відповідність форматуванню | Roslyn / dotnet format | `IDE0055` (`warning`) |
 | Максимальна довжина рядка 100 | .editorconfig | `max_line_length = 100` |
 | Перевірка стилю під час збірки | MSBuild / Directory.Build.props | `EnforceCodeStyleInBuild = true` |
+
