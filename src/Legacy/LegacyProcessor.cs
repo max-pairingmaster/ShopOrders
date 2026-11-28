@@ -42,6 +42,29 @@ public class LegacyProcessor
         return null;
     }
 
+    internal static decimal Subtotal(IReadOnlyList<LineItem> items)
+    {
+        decimal sum = 0m;
+        foreach (var it in items) sum += it.Qty * it.Price;
+        return sum;
+    }
+
+    internal static decimal DiscountOf(decimal subtotal, ClientKind clientKind, int clientDone)
+    {
+        decimal rate = clientKind switch
+        {
+            ClientKind.Vip => PricingRules.VipRate,
+            ClientKind.Staff => PricingRules.StaffRate,
+            _ when clientDone > PricingRules.LoyalOrders => PricingRules.LoyalRate,
+            _ => 0m
+        };
+        var discount = subtotal * rate;
+        return discount > PricingRules.MaxDiscount ? PricingRules.MaxDiscount : discount;
+    }
+
+    internal static decimal ShippingOf(decimal payable) =>
+        payable < PricingRules.FreeShipFrom ? PricingRules.ShipCost : 0m;
+
     public string Handle(int docId, int clientId,
         string clientName, string? clientMail,
         ClientKind clientKind, int clientDone,
@@ -53,36 +76,14 @@ public class LegacyProcessor
 
         _log.Add("ok " + docId);
 
-        _tmpSum = 0m;
-        for (int i = 0; i < items!.Count; i++)
-        {
-            _tmpSum += items[i].Qty * items[i].Price;
-        }
-
-        _tmpDiscount = 0m;
-        if (clientKind == ClientKind.Vip)
-        {
-            _tmpDiscount = _tmpSum * PricingRules.VipRate;
-            if (_tmpDiscount > PricingRules.MaxDiscount) _tmpDiscount = PricingRules.MaxDiscount;
-        }
-        else if (clientKind == ClientKind.Staff)
-        {
-            _tmpDiscount = _tmpSum * PricingRules.StaffRate;
-            if (_tmpDiscount > PricingRules.MaxDiscount) _tmpDiscount = PricingRules.MaxDiscount;
-        }
-        else if (clientDone > PricingRules.LoyalOrders)
-        {
-            _tmpDiscount = _tmpSum * PricingRules.LoyalRate;
-            if (_tmpDiscount > PricingRules.MaxDiscount) _tmpDiscount = PricingRules.MaxDiscount;
-        }
-
-        decimal ship = 0m;
-        if (_tmpSum - _tmpDiscount < PricingRules.FreeShipFrom) ship = PricingRules.ShipCost;
+        _tmpSum = Subtotal(items!);
+        _tmpDiscount = DiscountOf(_tmpSum, clientKind, clientDone);
+        decimal ship = ShippingOf(_tmpSum - _tmpDiscount);
         decimal total = _tmpSum - _tmpDiscount + ship;
 
         string txt = "Документ #" + docId + "\n";
         txt += "Клієнт: " + clientName + "\n";
-        for (int i = 0; i < items.Count; i++)
+        for (int i = 0; i < items!.Count; i++)
         {
             txt += items[i].Code + " x" + items[i].Qty + " = " +
                 (items[i].Qty * items[i].Price)
