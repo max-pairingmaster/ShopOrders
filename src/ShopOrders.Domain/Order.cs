@@ -5,43 +5,70 @@ namespace ShopOrders.Domain;
 /// </summary>
 public class Order
 {
-    /// <summary>Ставка податку на додану вартість (20%).</summary>
+    /// <summary>
+    /// Ставка податку на додану вартість (20%).
+    /// </summary>
     private const decimal VatRate = 0.2m;
 
-    /// <summary>Поріг суми для знижки постійному покупцю.</summary>
+    /// <summary>
+    /// Поріг суми для знижки постійному покупцю.
+    /// </summary>
     private const decimal RegularDiscountThreshold = 1000m;
 
-    /// <summary>Частка знижки постійному покупцю (10%).</summary>
+    /// <summary>
+    /// Частка знижки постійному покупцю (10%).
+    /// </summary>
     private const decimal RegularDiscountRate = 0.10m;
 
-    /// <summary>Поріг суми для знижки на велике замовлення.</summary>
+    /// <summary>
+    /// Поріг суми для знижки на велике замовлення.
+    /// </summary>
     private const decimal LargeOrderThreshold = 5000m;
 
-    /// <summary>Частка знижки на велике замовлення (15%).</summary>
+    /// <summary>
+    /// Частка знижки на велике замовлення (15%).
+    /// </summary>
     private const decimal LargeOrderDiscountRate = 0.15m;
 
-    /// <summary>Кількість рядків, з якої діє гуртова знижка.</summary>
+    /// <summary>
+    /// Кількість рядків, з якої діє гуртова знижка.
+    /// </summary>
     private const int BulkLineCount = 10;
 
-    /// <summary>Сума гуртової знижки, грн.</summary>
+    /// <summary>
+    /// Сума гуртової знижки, грн.
+    /// </summary>
     private const decimal BulkDiscountAmount = 100m;
 
-    /// <summary>Максимально допустима кількість рядків у замовленні.</summary>
+    /// <summary>
+    /// Максимально допустима кількість
+    /// рядків у замовленні.
+    /// </summary>
     private const int MaxLineCount = 100;
 
-    /// <summary>Мінімальна допустима довжина імені покупця.</summary>
+    /// <summary>
+    /// Мінімальна допустима довжина імені покупця.
+    /// </summary>
     private const int MinCustomerNameLength = 2;
 
-    /// <summary>Стан: новий.</summary>
+    /// <summary>
+    /// Стан: новий.
+    /// </summary>
     private const int StatusNew = 0;
 
-    /// <summary>Стан: оплачений.</summary>
+    /// <summary>
+    /// Стан: оплачений.
+    /// </summary>
     private const int StatusPaid = 1;
 
-    /// <summary>Стан: відправлений.</summary>
+    /// <summary>
+    /// Стан: відправлений.
+    /// </summary>
     private const int StatusShipped = 2;
 
-    /// <summary>Стан: скасований.</summary>
+    /// <summary>
+    /// Стан: скасований.
+    /// </summary>
     private const int StatusCancelled = 3;
 
     private readonly List<string[]> _lines = new();
@@ -70,7 +97,8 @@ public class Order
     public string CustomerName { get; private set; }
 
     /// <summary>
-    /// Gets отримує поточний статус замовлення у життєвому циклі.
+    /// Поточний статус замовлення
+    /// у життєвому циклі.
     /// </summary>
     public int Status { get; private set; }
 
@@ -95,10 +123,13 @@ public class Order
     }
 
     /// <summary>
-    /// Обчислює підсумкову суму замовлення з урахуванням знижок та ПДВ.
+    /// Обчислює підсумкову суму замовлення
+    /// з урахуванням знижок та ПДВ.
     /// </summary>
     /// <param name="isRegularCustomer">Ознака постійного покупця.</param>
-    /// <returns>Підсумкова вартість замовлення, заокруглена до двох знаків.</returns>
+    /// <returns>
+    /// Підсумкова вартість замовлення.
+    /// </returns>
     public decimal CalculateTotal(bool isRegularCustomer)
     {
         decimal total = 0;
@@ -111,7 +142,8 @@ public class Order
             lineCount = lineCount + 1;
         }
 
-        // Порядок нарахування знижок: спочатку знижка постійного покупця або за велику суму
+        // Порядок знижок:
+        // спочатку постійному клієнту або за велику суму
         if (isRegularCustomer && total > RegularDiscountThreshold)
         {
             total *= 1m - RegularDiscountRate;
@@ -137,10 +169,14 @@ public class Order
     }
 
     /// <summary>
-    /// Змінює стан замовлення, якщо перехід дозволений правилами предметної області.
+    /// Змінює стан замовлення,
+    /// якщо перехід дозволений.
     /// </summary>
     /// <param name="newStatus">Цільовий стан замовлення.</param>
-    /// <returns>true, якщо перехід виконано; false, якщо він заборонений.</returns>
+    /// <returns>
+    /// true, якщо перехід виконано;
+    /// false, якщо заборонено.
+    /// </returns>
     public bool TryChangeStatus(int newStatus)
     {
         if (Status == StatusNew && newStatus == StatusPaid)
@@ -165,7 +201,8 @@ public class Order
     }
 
     /// <summary>
-    /// Перевіряє коректність заповнення даних замовлення.
+    /// Перевіряє коректність
+    /// заповнення даних замовлення.
     /// </summary>
     /// <returns>true, якщо замовлення валідне; інакше false.</returns>
     public bool IsValid()
@@ -187,7 +224,9 @@ public class Order
     /// <summary>
     /// Формує текстовий звіт за позиціями замовлення.
     /// </summary>
-    /// <returns>Рядок із роздруком товарів, цін та загальної суми.</returns>
+    /// <returns>
+    /// Текстовий звіт замовлення.
+    /// </returns>
     public string BuildReport()
     {
         string s = string.Empty;
@@ -203,11 +242,16 @@ public class Order
     }
 
     /// <summary>
-    /// Здійснює пошук замовлення за його ідентифікатором у наданому списку.
+    /// Здійснює пошук замовлення
+    /// за ідентифікатором у списку.
     /// </summary>
     /// <param name="orders">Колекція замовлень для пошуку.</param>
-    /// <param name="orderId">Шуканий номер або артикул замовлення.</param>
-    /// <returns>Знайдений екземпляр <see cref="Order"/> або null, якщо не знайдено.</returns>
+    /// <param name="orderId">
+    /// Номер або артикул замовлення.
+    /// </param>
+    /// <returns>
+    /// Знайдений екземпляр або null.
+    /// </returns>
     public static Order? FindById(List<Order> orders, string orderId)
     {
         for (int i = 0; i < orders.Count; i++)
