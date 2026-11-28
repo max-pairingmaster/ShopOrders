@@ -7,6 +7,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShopOrders.Core", "ShopOrde
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShopOrders.App", "ShopOrders.App\ShopOrders.App.csproj", "{E37A6F2A-A53E-4E0D-869B-173506FAFDE3}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{B61393B2-11B7-48DB-8917-04BE215DC43A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShopOrders.Domain", "src\ShopOrders.Domain\ShopOrders.Domain.csproj", "{36832F15-6FB5-4E02-8795-7BCC275D1BE6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShopOrders.App", "src\ShopOrders.App\ShopOrders.App.csproj", "{E1D79013-AAF8-4909-9ADD-EF16E092307D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,5 +30,17 @@ Global
 		{E37A6F2A-A53E-4E0D-869B-173506FAFDE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E37A6F2A-A53E-4E0D-869B-173506FAFDE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E37A6F2A-A53E-4E0D-869B-173506FAFDE3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{36832F15-6FB5-4E02-8795-7BCC275D1BE6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{36832F15-6FB5-4E02-8795-7BCC275D1BE6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{36832F15-6FB5-4E02-8795-7BCC275D1BE6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{36832F15-6FB5-4E02-8795-7BCC275D1BE6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E1D79013-AAF8-4909-9ADD-EF16E092307D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E1D79013-AAF8-4909-9ADD-EF16E092307D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E1D79013-AAF8-4909-9ADD-EF16E092307D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E1D79013-AAF8-4909-9ADD-EF16E092307D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{36832F15-6FB5-4E02-8795-7BCC275D1BE6} = {B61393B2-11B7-48DB-8917-04BE215DC43A}
+		{E1D79013-AAF8-4909-9ADD-EF16E092307D} = {B61393B2-11B7-48DB-8917-04BE215DC43A}
 	EndGlobalSection
 EndGlobal
