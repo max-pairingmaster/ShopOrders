@@ -10,20 +10,9 @@ public sealed record OrderLine
     /// </summary>
     public OrderLine(string sku, int quantity, decimal unitPrice)
     {
-        if (string.IsNullOrWhiteSpace(sku))
-        {
-            throw new ArgumentException("Порожній артикул", nameof(sku));
-        }
-
-        if (quantity <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(quantity));
-        }
-
-        if (unitPrice < 0m)
-        {
-            throw new ArgumentOutOfRangeException(nameof(unitPrice));
-        }
+        ArgumentException.ThrowIfNullOrWhiteSpace(sku);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
+        ArgumentOutOfRangeException.ThrowIfLessThan(unitPrice, 0m);
 
         Sku = sku;
         Quantity = quantity;

@@ -13,30 +13,11 @@ public sealed class Product
     /// </summary>
     public Product(int id, string sku, string name, decimal price, int initialStock)
     {
-        if (id <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(id));
-        }
-
-        if (string.IsNullOrWhiteSpace(sku))
-        {
-            throw new ArgumentException("Артикул не може бути порожнім", nameof(sku));
-        }
-
-        if (string.IsNullOrWhiteSpace(name))
-        {
-            throw new ArgumentException("Назва не може бути порожньою", nameof(name));
-        }
-
-        if (price <= 0m)
-        {
-            throw new ArgumentOutOfRangeException(nameof(price));
-        }
-
-        if (initialStock < 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(initialStock));
-        }
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id);
+        ArgumentException.ThrowIfNullOrWhiteSpace(sku);
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(price, 0m);
+        ArgumentOutOfRangeException.ThrowIfNegative(initialStock);
 
         Id = id;
         Sku = sku;
@@ -75,10 +56,7 @@ public sealed class Product
     /// </summary>
     public void Reserve(int quantity)
     {
-        if (quantity <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(quantity));
-        }
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
 
         if (quantity > _stock)
         {

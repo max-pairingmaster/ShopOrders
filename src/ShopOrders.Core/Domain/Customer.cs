@@ -10,17 +10,11 @@ public sealed record Customer
     /// </summary>
     public Customer(int id, string fullName, string email)
     {
-        if (id <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(id));
-        }
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(id);
+        ArgumentException.ThrowIfNullOrWhiteSpace(fullName);
+        ArgumentException.ThrowIfNullOrWhiteSpace(email);
 
-        if (string.IsNullOrWhiteSpace(fullName))
-        {
-            throw new ArgumentException("Ім'я не може бути порожнім", nameof(fullName));
-        }
-
-        if (string.IsNullOrWhiteSpace(email) || !email.Contains('@'))
+        if (!email.Contains('@'))
         {
             throw new ArgumentException("Некоректний формат email", nameof(email));
         }
