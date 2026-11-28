@@ -16,4 +16,13 @@ public sealed class Customer
 
     public bool IsLoyal =>
         DoneCount > PricingRules.LoyalOrders;
+
+    public string Describe()
+    {
+        var s = Name.Trim().ToUpper();
+        if (Kind == ClientKind.Vip) s += " [VIP]";
+        if (IsLoyal) s += " [ЛОЯЛЬНИЙ]";
+        s += " <" + Email.ToLower() + ">";
+        return s + " стаж " + (DateTime.Now.Year - SinceUtc.Year);
+    }
 }
