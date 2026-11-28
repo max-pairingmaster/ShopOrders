@@ -1,3 +1,4 @@
+using ShopOrders.Core.Documents;
 using ShopOrders.Core.Legacy;
 using Xunit;
 
@@ -41,14 +42,23 @@ public class LegacyProcessorTests
     }
 
     [Fact]
-    public void Process_NoLines_ReturnsMinusOne()
+    public void Calculate_NoLines_ThrowsArgument()
     {
-        decimal total = LegacyProcessor.Process(
-            3, "Коваль", "k@ex.com", false,
-            new List<OrderLine>(),
-            new DateOnly(2026, 3, 10), "", "New", false,
-            60m, out string next);
+        Assert.Throws<ArgumentException>(() =>
+            DocumentGuards.EnsureLinesValid(new List<OrderLine>()));
+    }
 
-        Assert.Equal(-1m, total);
+    [Fact]
+    public void Calculate_ZeroQuantity_ThrowsRange()
+    {
+        OrderLine line = new()
+        {
+            Sku = "A1",
+            Quantity = 0,
+            UnitPrice = 10m
+        };
+
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            DocumentGuards.EnsureLineValid(line));
     }
 }
