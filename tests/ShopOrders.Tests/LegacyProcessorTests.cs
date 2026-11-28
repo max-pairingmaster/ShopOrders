@@ -15,13 +15,13 @@ public class LegacyProcessorTests
             new OrderLine { Sku = "B2", Quantity = 1, UnitPrice = 250m }
         };
 
-        decimal total = LegacyProcessor.Process(
+        decimal total = DocumentTotalCalculator.Process(
             1, "Іваненко", "i@ex.com", true, lines,
-            new DateOnly(2026, 3, 10), "", "New", false,
-            60m, out string next);
+            new DateOnly(2026, 3, 10), "", DocumentStatus.New, false,
+            60m, out DocumentStatus next);
 
         Assert.Equal(1292.70m, total);
-        Assert.Equal("Paid", next);
+        Assert.Equal(DocumentStatus.Paid, next);
     }
 
     [Fact]
@@ -32,13 +32,13 @@ public class LegacyProcessorTests
             new OrderLine { Sku = "A1", Quantity = 2, UnitPrice = 200m }
         };
 
-        decimal total = LegacyProcessor.Process(
+        decimal total = DocumentTotalCalculator.Process(
             2, "Петренко", "p@ex.com", false, lines,
-            new DateOnly(2026, 3, 10), "SALE10", "Paid",
-            false, 60m, out string next);
+            new DateOnly(2026, 3, 10), "SALE10", DocumentStatus.Paid,
+            false, 60m, out DocumentStatus next);
 
         Assert.Equal(420m, total);
-        Assert.Equal("Shipped", next);
+        Assert.Equal(DocumentStatus.Shipped, next);
     }
 
     [Fact]
