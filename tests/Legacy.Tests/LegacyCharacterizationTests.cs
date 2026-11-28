@@ -35,10 +35,17 @@ public class LegacyCharacterizationTests
             _ => null
         };
         var sut = new LegacyProcessor();
+        var client = new Customer
+        {
+            Id = 7,
+            Name = "Іван",
+            Email = mail,
+            Kind = ClientKind.Regular,
+            DoneCount = 0
+        };
+        var req = new OrderRequest(1001, client, items, state, "UAH", false);
 
-        var actual = sut.Handle(1001, 7, "Іван", mail,
-            ClientKind.Regular, 0, items, state, "UAH",
-            new DateTime(2026, 3, 1), false);
+        var actual = sut.Handle(req);
 
         Assert.Equal(expected, actual);
     }
@@ -47,10 +54,17 @@ public class LegacyCharacterizationTests
     public void Handle_VipOrder_ReturnsExactReport()
     {
         var sut = new LegacyProcessor();
+        var client = new Customer
+        {
+            Id = 7,
+            Name = "Іван",
+            Email = "a@b.c",
+            Kind = ClientKind.Vip,
+            DoneCount = 3
+        };
+        var req = new OrderRequest(1001, client, TwoLines(), DocState.New, "UAH", false);
 
-        var report = sut.Handle(1001, 7, "Іван", "a@b.c",
-            ClientKind.Vip, 3, TwoLines(), DocState.New, "UAH",
-            new DateTime(2026, 3, 1), false);
+        var report = sut.Handle(req);
 
         var expected =
             "Документ #1001\n" +
@@ -72,8 +86,9 @@ public class LegacyCharacterizationTests
     public void Preview_ByKind_ReturnsTotal(ClientKind kind, int done, decimal expected)
     {
         var sut = new LegacyProcessor();
+        var client = new Customer { Kind = kind, DoneCount = done };
 
-        var total = sut.Preview(kind, done, TwoLines());
+        var total = sut.Preview(client, TwoLines());
 
         Assert.Equal(expected, total);
     }
@@ -102,12 +117,13 @@ public class LegacyCharacterizationTests
     public void Preview_FreeShippingBoundary_At1000_ShippingIsZero()
     {
         var sut = new LegacyProcessor();
+        var client = new Customer { Kind = ClientKind.Regular, DoneCount = 0 };
         var items = new List<LineItem>
         {
             new LineItem { Code = "ITEM-1000", Qty = 1, Price = 1000m }
         };
 
-        var total = sut.Preview(ClientKind.Regular, 0, items);
+        var total = sut.Preview(client, items);
 
         Assert.Equal(1000m, total);
     }
@@ -116,12 +132,13 @@ public class LegacyCharacterizationTests
     public void Preview_FreeShippingBoundary_Below1000_ShippingCharged()
     {
         var sut = new LegacyProcessor();
+        var client = new Customer { Kind = ClientKind.Regular, DoneCount = 0 };
         var items = new List<LineItem>
         {
             new LineItem { Code = "ITEM-999", Qty = 1, Price = 999m }
         };
 
-        var total = sut.Preview(ClientKind.Regular, 0, items);
+        var total = sut.Preview(client, items);
 
         // 999 + 60 = 1059m
         Assert.Equal(1059m, total);

@@ -12,51 +12,47 @@ public class LegacyProcessor
     private readonly ReportBuilder _report = new();
     private readonly List<string> _log = new();
 
-    private static string? Validate(List<LineItem>? items, DocState state, string? clientMail)
+    private static string? Validate(OrderRequest req)
     {
-        if (items is null) return "ERR: null";
-        if (items.Count == 0) return "ERR: empty";
-        if (state is not (DocState.New or DocState.Paid)) return "ERR: state";
-        if (clientMail is null || !clientMail.Contains('@')) return "ERR: mail";
+        if (req.Items is null) return "ERR: null";
+        if (req.Items.Count == 0) return "ERR: empty";
+        if (req.State is not (DocState.New or DocState.Paid))
+            return "ERR: state";
+        if (!req.Client.HasValidEmail) return "ERR: mail";
         return null;
     }
 
-    internal static decimal Subtotal(IReadOnlyList<LineItem> items)
+    private static decimal Subtotal(IReadOnlyList<LineItem> items)
     {
         decimal sum = 0m;
         foreach (var it in items) sum += it.Qty * it.Price;
         return sum;
     }
 
-    public string Handle(int docId, int clientId,
-        string clientName, string? clientMail,
-        ClientKind clientKind, int clientDone,
-        List<LineItem>? items, DocState state,
-        string currency, DateTime createdAt, bool sendMail)
+    public string Handle(OrderRequest req)
     {
-        var error = Validate(items, state, clientMail);
+        var error = Validate(req);
         if (error != null) return error;
 
-        _log.Add("ok " + docId);
+        _log.Add("ok " + req.DocId);
 
-        _tmpSum = Subtotal(items!);
-        _tmpDiscount = _discounts.For(_tmpSum, clientKind, clientDone);
+        _tmpSum = Subtotal(req.Items!);
+        _tmpDiscount = _discounts.For(_tmpSum, req.Client);
         decimal ship = _shipping.For(_tmpSum - _tmpDiscount);
         decimal total = _tmpSum - _tmpDiscount + ship;
 
-        if (sendMail)
+        if (req.SendMail)
         {
-            _log.Add("mail -> " + clientMail);
+            _log.Add("mail -> " + req.Client.Email);
         }
 
-        return _report.Build(docId, clientName, items!, currency, _tmpDiscount, ship, total);
+        return _report.Build(req, _tmpDiscount, ship, total);
     }
 
-    public decimal Preview(ClientKind clientKind, int clientDone,
-        List<LineItem> items)
+    public decimal Preview(Customer client, IReadOnlyList<LineItem> items)
     {
         var subtotal = Subtotal(items);
-        var discount = _discounts.For(subtotal, clientKind, clientDone);
+        var discount = _discounts.For(subtotal, client);
         var payable = subtotal - discount;
         return payable + _shipping.For(payable);
     }
