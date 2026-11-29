@@ -1,5 +1,8 @@
 # ShopOrders
 
+![CI](https://github.com/max-pairingmaster/ShopOrders/actions/workflows/ci.yml/badge.svg)
+
+
 Навчальний проєкт з дисципліни «Конструювання програмного забезпечення».
 Варіант № 1: облік замовлень інтернет-магазину.
 
