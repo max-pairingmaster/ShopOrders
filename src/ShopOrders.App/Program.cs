@@ -1,12 +1,15 @@
 using System.Globalization;
 using Microsoft.Extensions.Logging;
 using ShopOrders.App.Parsing;
+using ShopOrders.Core;
 using ShopOrders.Core.Abstractions;
 using ShopOrders.Core.Domain;
 using ShopOrders.Core.Errors;
 using ShopOrders.Core.Pricing;
 using ShopOrders.Core.Services;
 using ShopOrders.Core.Storage;
+
+Console.WriteLine($"ShopOrders v{VersionInfo.Current()}");
 
 CultureInfo.CurrentCulture = new CultureInfo("uk-UA");
 
