@@ -19,5 +19,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\ShopOrders.Core\ShopOrders.Core.csproj" />
     <ProjectReference Include="..\..\src\ShopOrders.App\ShopOrders.App.csproj" />
+    <ProjectReference Include="..\..\src\ShopOrders.Domain\ShopOrders.Domain.csproj" />
   </ItemGroup>
 </Project>
