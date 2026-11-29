@@ -10,6 +10,6 @@
     <VersionPrefix>0.8.0</VersionPrefix>
     <Authors>Бузницький Максим</Authors>
     <Product>ShopOrders</Product>
-    <NoWarn>$(NoWarn);CA1848;CA1000;CA1822;CA1051;SA1600;SA1601;SA1649;SA1402;SA1201;SA1642;SA1025;CS1591</NoWarn>
+    <NoWarn>$(NoWarn);CA1848;CA1873;CA1000;CA1822;CA1051;SA1600;SA1601;SA1649;SA1402;SA1201;SA1642;SA1025;CS1591</NoWarn>
   </PropertyGroup>
 </Project>
