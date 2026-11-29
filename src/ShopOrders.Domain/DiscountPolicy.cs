@@ -23,6 +23,11 @@ public sealed class DiscountPolicy
     public const decimal BigOrderFrom = 1000m;
 
     /// <summary>
+    /// Максимальна сума знижки, грн.
+    /// </summary>
+    public const decimal MaxDiscount = 150m;
+
+    /// <summary>
     /// Розраховує знижку на замовлення за сумою та статусом клієнта.
     /// </summary>
     /// <param name="amount">Сума замовлення.</param>
@@ -47,6 +52,12 @@ public sealed class DiscountPolicy
             rate += BigOrderRate;
         }
 
-        return decimal.Round(amount * rate, 2);
+        decimal discount = decimal.Round(amount * rate, 2);
+        if (discount > MaxDiscount)
+        {
+            discount = MaxDiscount;
+        }
+
+        return discount;
     }
 }
