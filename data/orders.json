@@ -1,0 +1,75 @@
+[
+  {
+    "id": 1001,
+    "customerId": 101,
+    "customerStatus": "Regular",
+    "date": "2026-11-20",
+    "status": "Paid",
+    "lines": [
+      {
+        "sku": "SKU-001",
+        "quantity": 1,
+        "price": 32000.00
+      }
+    ],
+    "subtotal": 32000.00,
+    "discount": 1600.00,
+    "total": 30400.00
+  },
+  {
+    "id": 1002,
+    "customerId": 102,
+    "customerStatus": "Vip",
+    "date": "2026-11-22",
+    "status": "Paid",
+    "lines": [
+      {
+        "sku": "SKU-002",
+        "quantity": 2,
+        "price": 850.00
+      },
+      {
+        "sku": "SKU-003",
+        "quantity": 1,
+        "price": 2400.00
+      }
+    ],
+    "subtotal": 4100.00,
+    "discount": 410.00,
+    "total": 3690.00
+  },
+  {
+    "id": 1003,
+    "customerId": 103,
+    "customerStatus": "Wholesale",
+    "date": "2026-11-25",
+    "status": "Draft",
+    "lines": [
+      {
+        "sku": "SKU-004",
+        "quantity": 10,
+        "price": 1200.00
+      }
+    ],
+    "subtotal": 12000.00,
+    "discount": 1800.00,
+    "total": 10200.00
+  },
+  {
+    "id": 1004,
+    "customerId": 101,
+    "customerStatus": "Regular",
+    "date": "2026-11-28",
+    "status": "Cancelled",
+    "lines": [
+      {
+        "sku": "SKU-005",
+        "quantity": 1,
+        "price": 9500.00
+      }
+    ],
+    "subtotal": 9500.00,
+    "discount": 475.00,
+    "total": 9025.00
+  }
+]
