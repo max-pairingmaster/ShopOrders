@@ -51,4 +51,16 @@ public class OrderServiceTests
 
         Assert.Contains("999", ex.Message);
     }
+
+    [Fact]
+    public void Place_OrderWithoutLines_ThrowsInvalidOperation()
+    {
+        var service = new OrderService(
+            new FakeOrderRepository(),
+            new StubPricingPolicy(1m));
+        var order = new Order(2, 5);
+
+        Assert.Throws<InvalidOperationException>(
+            () => service.Place(order));
+    }
 }
