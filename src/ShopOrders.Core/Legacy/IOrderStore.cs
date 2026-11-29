@@ -9,6 +9,7 @@ public interface IOrderStore
     void Add(LegacyOrder order);
 
     /// <summary>Отримання замовлення за Id.</summary>
+    /// <returns></returns>
     LegacyOrder GetById(int id);
 
     /// <summary>Збереження у файл.</summary>
@@ -18,6 +19,7 @@ public interface IOrderStore
     void SendEmail(string recipientEmail, string body);
 
     /// <summary>Експорт у CSV.</summary>
+    /// <returns></returns>
     string ExportCsv();
 
     /// <summary>Резервне копіювання.</summary>

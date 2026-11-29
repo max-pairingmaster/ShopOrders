@@ -19,22 +19,22 @@ public sealed class ArchivedOrder
     }
 
     /// <summary>
-    /// Дата архівації документа.
+    /// Gets дата архівації документа.
     /// </summary>
     public DateOnly ArchivedAt { get; }
 
     /// <summary>
-    /// Ідентифікатор замовлення.
+    /// Gets ідентифікатор замовлення.
     /// </summary>
     public int Id => _order.Id;
 
     /// <summary>
-    /// Статус замовлення.
+    /// Gets статус замовлення.
     /// </summary>
     public OrderStatus Status => _order.Status;
 
     /// <summary>
-    /// Список позицій архівного замовлення тільки для читання.
+    /// Gets список позицій архівного замовлення тільки для читання.
     /// </summary>
     public IReadOnlyList<OrderLine> Lines => _order.Lines;
 }

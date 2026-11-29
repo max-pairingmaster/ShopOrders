@@ -20,22 +20,22 @@ public sealed record OrderLine
     }
 
     /// <summary>
-    /// Артикул товару.
+    /// Gets артикул товару.
     /// </summary>
     public string Sku { get; }
 
     /// <summary>
-    /// Кількість одиниць товару.
+    /// Gets кількість одиниць товару.
     /// </summary>
     public int Quantity { get; }
 
     /// <summary>
-    /// Ціна за одиницю товару.
+    /// Gets ціна за одиницю товару.
     /// </summary>
     public decimal UnitPrice { get; }
 
     /// <summary>
-    /// Розрахована вартість позиції.
+    /// Gets розрахована вартість позиції.
     /// </summary>
     public decimal Amount => UnitPrice * Quantity;
 }

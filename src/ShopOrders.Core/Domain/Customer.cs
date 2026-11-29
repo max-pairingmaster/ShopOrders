@@ -25,22 +25,22 @@ public sealed record Customer
     }
 
     /// <summary>
-    /// Ідентифікатор клієнта.
+    /// Gets ідентифікатор клієнта.
     /// </summary>
     public int Id { get; }
 
     /// <summary>
-    /// Повне ім'я клієнта.
+    /// Gets повне ім'я клієнта.
     /// </summary>
     public string FullName { get; }
 
     /// <summary>
-    /// Електронна пошта клієнта.
+    /// Gets електронна пошта клієнта.
     /// </summary>
     public string Email { get; }
 
     /// <summary>
-    /// Ознака постійного клієнта.
+    /// Gets a value indicating whether ознака постійного клієнта.
     /// </summary>
     public bool IsRegular { get; init; }
 }

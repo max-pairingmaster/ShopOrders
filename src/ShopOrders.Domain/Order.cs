@@ -19,7 +19,7 @@ public sealed record OrderLine(
 public sealed record Order(int Id, int CustomerId)
 {
     /// <summary>
-    /// Список позицій замовлення.
+    /// Gets список позицій замовлення.
     /// </summary>
     public List<OrderLine> Lines { get; } = new();
 }
@@ -37,6 +37,7 @@ public interface IOrderRepository
     /// <summary>
     /// Отримує замовлення за його ідентифікатором.
     /// </summary>
+    /// <returns></returns>
     Order? GetById(int id);
 
     /// <summary>
@@ -53,5 +54,6 @@ public interface IPricingPolicy
     /// <summary>
     /// Розраховує ціну позиції замовлення.
     /// </summary>
+    /// <returns></returns>
     decimal PriceOf(OrderLine line);
 }

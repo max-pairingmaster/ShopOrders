@@ -12,6 +12,7 @@ public static class OrderLineParser
     /// <summary>
     /// Безпечно перетворює сирі рядки на об'єкт OrderLine або повертає помилку.
     /// </summary>
+    /// <returns></returns>
     public static Result<OrderLine> Parse(string sku, string qty, string price)
     {
         if (string.IsNullOrWhiteSpace(sku))

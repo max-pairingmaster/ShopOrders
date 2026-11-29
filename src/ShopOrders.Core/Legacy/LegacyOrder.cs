@@ -5,13 +5,13 @@ namespace ShopOrders.Core.Legacy;
 /// </summary>
 public class LegacyLine
 {
-    /// <summary>Артикул товару.</summary>
+    /// <summary>Gets or sets артикул товару.</summary>
     public string Sku { get; set; } = string.Empty;
 
-    /// <summary>Кількість одиниць.</summary>
+    /// <summary>Gets or sets кількість одиниць.</summary>
     public int Quantity { get; set; }
 
-    /// <summary>Ціна за одиницю.</summary>
+    /// <summary>Gets or sets ціна за одиницю.</summary>
     public decimal UnitPrice { get; set; }
 }
 
@@ -20,19 +20,19 @@ public class LegacyLine
 /// </summary>
 public class LegacyOrder
 {
-    /// <summary>Ідентифікатор.</summary>
+    /// <summary>Gets or sets ідентифікатор.</summary>
     public int Id { get; set; }
 
-    /// <summary>Числовий статус.</summary>
+    /// <summary>Gets or sets числовий статус.</summary>
     public int Status { get; set; }
 
-    /// <summary>Підсумкова сума.</summary>
+    /// <summary>Gets or sets підсумкова сума.</summary>
     public decimal Total { get; set; }
 
-    /// <summary>Електронна пошта.</summary>
+    /// <summary>Gets or sets електронна пошта.</summary>
     public string Email { get; set; } = string.Empty;
 
-    /// <summary>Відкритий список позицій.</summary>
+    /// <summary>Gets or sets відкритий список позицій.</summary>
     public List<LegacyLine> Lines { get; set; } = new();
 
     /// <summary>Віртуальний метод додавання позиції.</summary>

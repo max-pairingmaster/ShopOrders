@@ -11,6 +11,7 @@ public static class OrderCsvReport
     /// <summary>
     /// Формує CSV-рядок за списком замовлень.
     /// </summary>
+    /// <returns></returns>
     public static string BuildCsv(IEnumerable<Order> orders)
     {
         ArgumentNullException.ThrowIfNull(orders);

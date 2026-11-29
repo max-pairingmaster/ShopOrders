@@ -14,6 +14,7 @@ public class OrderManager
     /// Порушення SRP (розрахунок + зміна стану + збереження у файл + email).
     /// Порушення OCP (ланцюг if/else за типом клієнта).
     /// </summary>
+    /// <returns></returns>
     public decimal Place(LegacyOrder order, string customerType)
     {
         ArgumentNullException.ThrowIfNull(order);
@@ -56,6 +57,7 @@ public class OrderManager
     /// <summary>
     /// Порушення SRP: змішування бізнес-логіки та форматування з операціями введення-виведення.
     /// </summary>
+    /// <returns></returns>
     public string BuildCsvReport(List<LegacyOrder> orders)
     {
         ArgumentNullException.ThrowIfNull(orders);
