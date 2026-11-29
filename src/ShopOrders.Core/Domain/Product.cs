@@ -27,27 +27,27 @@ public sealed class Product
     }
 
     /// <summary>
-    /// Ідентифікатор товару.
+    /// Gets ідентифікатор товару.
     /// </summary>
     public int Id { get; }
 
     /// <summary>
-    /// Артикул товару.
+    /// Gets артикул товару.
     /// </summary>
     public string Sku { get; }
 
     /// <summary>
-    /// Назва товару.
+    /// Gets назва товару.
     /// </summary>
     public string Name { get; }
 
     /// <summary>
-    /// Поточна ціна товару.
+    /// Gets поточна ціна товару.
     /// </summary>
     public decimal Price => _price;
 
     /// <summary>
-    /// Кількість на складі.
+    /// Gets кількість на складі.
     /// </summary>
     public int Stock => _stock;
 

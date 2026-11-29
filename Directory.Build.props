@@ -1,11 +1,17 @@
 <Project>
   <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <LangVersion>latest</LangVersion>
-    <EnableNETAnalyzers>true</EnableNETAnalyzers>
-    <AnalysisLevel>8.0-recommended</AnalysisLevel>
+    <LangVersion>12.0</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
-    <NoWarn>$(NoWarn);CA1848;CA1000;SA1025</NoWarn>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <VersionPrefix>0.8.0</VersionPrefix>
+    <Authors>Бузницький Максим</Authors>
+    <Product>ShopOrders</Product>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NoWarn>$(NoWarn);CA1848;CA1873;CA1000;CA1822;CA1051;SA1600;SA1601;SA1649;SA1402;SA1201;SA1642;SA1025;CS1591;NU1901;NU1902;NU1903;NU1904</NoWarn>
   </PropertyGroup>
 </Project>

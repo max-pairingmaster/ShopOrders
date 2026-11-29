@@ -22,27 +22,27 @@ public sealed class Order
     }
 
     /// <summary>
-    /// Унікальний ідентифікатор замовлення.
+    /// Gets унікальний ідентифікатор замовлення.
     /// </summary>
     public int Id { get; }
 
     /// <summary>
-    /// Ідентифікатор покупця.
+    /// Gets ідентифікатор покупця.
     /// </summary>
     public int CustomerId { get; }
 
     /// <summary>
-    /// Дата створення замовлення.
+    /// Gets дата створення замовлення.
     /// </summary>
     public DateOnly CreatedAt { get; }
 
     /// <summary>
-    /// Поточний статус замовлення в життєвому циклі.
+    /// Gets поточний статус замовлення в життєвому циклі.
     /// </summary>
     public OrderStatus Status { get; private set; }
 
     /// <summary>
-    /// Список позицій замовлення тільки для читання.
+    /// Gets список позицій замовлення тільки для читання.
     /// </summary>
     public IReadOnlyList<OrderLine> Lines => _lines;
 

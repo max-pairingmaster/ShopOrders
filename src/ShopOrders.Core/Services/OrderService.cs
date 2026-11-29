@@ -102,6 +102,7 @@ public sealed class OrderService
     /// <summary>
     /// Безпечне завантаження замовлення (виправлений антипатерн 1: без проковтування винятків).
     /// </summary>
+    /// <returns></returns>
     public Order? Load(int orderId)
     {
         return _repository.GetById(orderId);
@@ -131,6 +132,7 @@ public sealed class OrderService
     /// <summary>
     /// Підрахунок коректних кількостей (виправлений антипатерн 4: int.TryParse замість try/catch).
     /// </summary>
+    /// <returns></returns>
     public static int CountValidQuantities(string[] rows)
     {
         ArgumentNullException.ThrowIfNull(rows);

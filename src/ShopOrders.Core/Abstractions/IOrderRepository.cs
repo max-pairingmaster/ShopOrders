@@ -15,10 +15,12 @@ public interface IOrderRepository
     /// <summary>
     /// Отримує замовлення за його ідентифікатором.
     /// </summary>
+    /// <returns></returns>
     Order? GetById(int id);
 
     /// <summary>
     /// Отримує копію списку всіх збережених замовлень.
     /// </summary>
+    /// <returns></returns>
     IReadOnlyList<Order> GetAll();
 }

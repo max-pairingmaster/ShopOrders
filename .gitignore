@@ -493,3 +493,8 @@ audit.log
 TestResults/
 coverage/
 
+
+# Секрети та конфігурації середовища
+appsettings.Local.json
+**/*.secrets.json
+.env**

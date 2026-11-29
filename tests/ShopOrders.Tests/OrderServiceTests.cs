@@ -64,3 +64,20 @@ public class OrderServiceTests
             () => service.Place(order));
     }
 }
+
+public class OrderLineParserValidationTests
+{
+    [Theory]
+    [InlineData("")]
+    [InlineData(" ")]
+    [InlineData("SKU-1;2")]
+    [InlineData("SKU-1;0;10.50")]
+    [InlineData("SKU-1;-2;10.50")]
+    [InlineData("SKU-1;2;-10.50")]
+    public void TryParse_InvalidInput_ReturnsFalse(string raw)
+    {
+        var ok = ShopOrders.Core.OrderLineParser.TryParse(raw, out var line);
+        Assert.False(ok);
+        Assert.Null(line);
+    }
+}

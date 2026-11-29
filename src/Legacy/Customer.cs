@@ -20,8 +20,16 @@ public sealed class Customer
     public string Describe()
     {
         var s = Name.Trim().ToUpper();
-        if (Kind == ClientKind.Vip) s += " [VIP]";
-        if (IsLoyal) s += " [ЛОЯЛЬНИЙ]";
+        if (Kind == ClientKind.Vip)
+        {
+            s += " [VIP]";
+        }
+
+        if (IsLoyal)
+        {
+            s += " [ЛОЯЛЬНИЙ]";
+        }
+
         s += " <" + Email.ToLower() + ">";
         return s + " стаж " + (DateTime.Now.Year - SinceUtc.Year);
     }

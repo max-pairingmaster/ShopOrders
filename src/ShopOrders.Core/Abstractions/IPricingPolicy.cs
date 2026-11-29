@@ -10,5 +10,6 @@ public interface IPricingPolicy
     /// <summary>
     /// Розраховує підсумкову вартість товарної позиції за правилами політики.
     /// </summary>
+    /// <returns></returns>
     decimal PriceOf(OrderLine line);
 }

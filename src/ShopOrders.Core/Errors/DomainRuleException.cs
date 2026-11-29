@@ -6,7 +6,7 @@ namespace ShopOrders.Core.Errors;
 public class DomainRuleException : Exception
 {
     /// <summary>
-    /// Ідентифікатор порушеного правила (наприклад, "order.exists", "order.editable").
+    /// Gets ідентифікатор порушеного правила (наприклад, "order.exists", "order.editable").
     /// </summary>
     public string Rule { get; }
 
