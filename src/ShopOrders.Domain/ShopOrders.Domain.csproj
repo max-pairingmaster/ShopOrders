@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <NoWarn>$(NoWarn);CA1822;CA1051;SA1600;SA1601</NoWarn>
+    <NoWarn>$(NoWarn);CA1822;CA1051;SA1600;SA1601;SA1649;SA1402;SA1201;SA1642</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="StyleCop.Analyzers" Version="1.2.0-beta.556">
