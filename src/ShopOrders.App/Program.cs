@@ -46,7 +46,7 @@ try
 
     foreach (var input in userInputs)
     {
-        var parsed = OrderLineParser.Parse(input[0], input[1], input[2]);
+        var parsed = ShopOrders.App.Parsing.OrderLineParser.Parse(input[0], input[1], input[2]);
         if (!parsed.IsSuccess)
         {
             Console.WriteLine($"Помилка вводу: {parsed.Error}");
